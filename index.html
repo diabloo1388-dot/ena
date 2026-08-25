@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lena Skin Care Salon | سالن زیبایی لنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coffee: #1c110c;
+    --cherry: #3a0e1a;
+    --cherry-deep: #260914;
+    --red: #c41e3a;
+    --red-deep: #8a1226;
+    --alabaster: #EDEAE3;
+    --alabaster-soft: #b9aca2;
+    --line: rgba(237,234,227,0.14);
+    --line-red: rgba(196,30,58,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Vazirmatn', sans-serif;
+    background:var(--coffee);
+    color:var(--alabaster);
+    overflow-x:hidden;
+  }
+  .brand-en{ font-family:'Cormorant Garamond', serif; font-style:italic; }
+  ::selection{ background:var(--red); color:#fff; }
+  img{ max-width:100%; display:block; }
+
+  /* ---------- Seam: signature scroll thread ---------- */
+  #seam{ position:fixed; top:0; bottom:0; right:26px; width:1px; background:var(--line); z-index:40; pointer-events:none; }
+  #seam .thread{
+    position:absolute; top:0; right:-3.5px; width:8px; height:8px; border-radius:50%;
+    background:var(--red); box-shadow:0 0 12px 3px rgba(196,30,58,0.5); transition:top .05s linear;
+  }
+  @media (max-width:820px){ #seam{ display:none; } }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(28,17,12,0.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{ max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:16px 32px; }
+  .logo{ display:flex; align-items:center; gap:12px; }
+  .logo-mark{ width:36px; height:36px; border-radius:50%; object-fit:cover; border:1px solid var(--red); }
+  .logo-text{ display:flex; flex-direction:column; line-height:1; }
+  .logo-text .en{ font-size:18px; color:var(--alabaster); }
+  .logo-text .fa{ font-size:11px; color:var(--alabaster-soft); margin-top:3px; }
+  .nav-links{ display:flex; align-items:center; gap:30px; list-style:none; }
+  .nav-links a{ text-decoration:none; color:var(--alabaster); font-size:14px; font-weight:600; }
+  .nav-links a:hover{ color:var(--red); }
+  .ig-pill{
+    display:inline-flex; align-items:center; gap:6px; color:var(--alabaster); font-size:13px; font-weight:600;
+    text-decoration:none; border:1px solid var(--red); padding:6px 14px; border-radius:2px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .ig-pill:hover{ background:var(--red); color:#fff; }
+  .ig-pill svg{ width:14px; height:14px; }
+
+  /* ---------- Hero: dark, typographic, monogram ---------- */
+  .hero{
+    position:relative; min-height:88vh;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:80px 32px 60px; overflow:hidden;
+    background:radial-gradient(ellipse at 50% 30%, var(--cherry-deep) 0%, var(--coffee) 70%);
+  }
+  .monogram{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-52%);
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    font-size:min(70vw, 640px); line-height:1; color:var(--red); opacity:0.07;
+    pointer-events:none; user-select:none; z-index:0;
+  }
+  .hero-inner{ position:relative; z-index:2; max-width:760px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:12px;
+    font-size:12px; letter-spacing:3px; font-weight:700; color:var(--red);
+    text-transform:uppercase; margin-bottom:28px;
+  }
+  .eyebrow i{ display:block; width:34px; height:1px; background:var(--red); }
+  .hero h1{
+    font-family:'Cormorant Garamond', serif; font-style:italic;
+    font-size:clamp(48px, 8vw, 100px); color:var(--alabaster); line-height:1; margin-bottom:16px;
+  }
+  .hero .rule{ width:64px; height:1px; background:var(--red); margin:0 auto 22px; }
+  .hero h2{ font-size:clamp(20px, 3vw, 26px); font-weight:700; color:var(--alabaster); margin-bottom:22px; }
+  .hero p.tagline{ font-size:16px; color:var(--alabaster-soft); line-height:2; max-width:600px; margin:0 auto 34px; }
+  .city-pill{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--alabaster-soft);
+    border:1px solid var(--line); padding:8px 20px; border-radius:30px; margin-bottom:8px;
+  }
+  .cta-btn{
+    display:inline-block; margin-top:26px; background:linear-gradient(90deg, var(--red), var(--red-deep));
+    color:#fff; font-weight:700; font-size:16px; padding:16px 44px; border-radius:2px;
+    text-decoration:none; letter-spacing:.3px;
+    box-shadow:0 20px 40px -14px rgba(196,30,58,0.55);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .cta-btn:hover{ transform:translateY(-3px); box-shadow:0 26px 46px -12px rgba(196,30,58,0.7); }
+
+  /* ---------- Reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Section shells ---------- */
+  section{ max-width:1180px; margin:0 auto; padding:96px 32px; position:relative; z-index:2; }
+  .section-head{ margin-bottom:48px; }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h3{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(30px, 4vw, 46px); color:var(--alabaster); }
+  .section-head .note{ margin-top:10px; color:var(--red); font-weight:600; font-size:14px; }
+
+  /* ---------- Statement band (with reintroduced small portrait) ---------- */
+  .statement-band{ background:var(--cherry); max-width:none; }
+  .statement-inner{
+    max-width:1000px; margin:0 auto; padding:96px 32px;
+    display:flex; align-items:center; justify-content:center; gap:44px; flex-wrap:wrap; text-align:center;
+  }
+  .statement-portrait{
+    width:120px; height:120px; border-radius:50%; overflow:hidden; flex-shrink:0;
+    border:2px solid var(--red); box-shadow:0 0 0 6px rgba(196,30,58,0.15);
+  }
+  .statement-portrait img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .statement-text{ max-width:600px; }
+  .statement-text .rule{ width:44px; height:1px; background:var(--red); margin:0 auto 24px; }
+  .statement-text p{
+    font-family:'Cormorant Garamond', serif; font-style:italic;
+    font-size:clamp(20px, 2.6vw, 28px); line-height:1.7; color:var(--alabaster);
+  }
+
+  /* ---------- Services: dark editorial index ---------- */
+  .index-list{ border-top:1px solid var(--line); }
+  .index-row{
+    display:flex; align-items:baseline; gap:18px; padding:24px 4px;
+    border-bottom:1px solid var(--line); transition:background .25s ease;
+  }
+  .index-row:hover{ background:rgba(196,30,58,0.06); }
+  .index-num{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; color:var(--alabaster-soft); min-width:34px; transition:color .25s ease; }
+  .index-row:hover .index-num{ color:var(--red); }
+  .index-name{ font-size:16.5px; font-weight:600; color:var(--alabaster); white-space:nowrap; }
+  .index-leader{ flex:1; border-bottom:1px dotted var(--line); transform:translateY(-6px); min-width:24px; }
+  .index-price{ font-weight:800; font-size:16.5px; color:var(--red); white-space:nowrap; display:flex; align-items:baseline; gap:5px; }
+  .index-price .toman{ font-size:12px; font-weight:600; color:var(--alabaster-soft); }
+
+  /* ---------- Loyalty / discount cards ---------- */
+  .cards-wrap{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:28px; }
+  .card-frame{
+    background:var(--cherry); padding:12px; border-radius:6px; border:1px solid var(--line-red);
+    box-shadow:0 24px 44px -26px rgba(0,0,0,0.6); transition:transform .3s ease, border-color .3s ease;
+  }
+  .card-frame:hover{ transform:translateY(-6px); border-color:var(--red); }
+  .card-frame img{ border-radius:3px; }
+  .card-label{ text-align:center; margin-top:12px; color:var(--alabaster); font-size:13px; letter-spacing:.5px; font-weight:600; }
+
+  /* ---------- Location ---------- */
+  .location-wrap{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); }
+  .location-side{ padding:56px 44px; display:flex; flex-direction:column; justify-content:center; }
+  .location-side.dark{ background:var(--cherry); }
+  .location-side .city{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:40px; margin-bottom:12px; color:var(--alabaster); }
+  .location-side p{ font-size:15px; line-height:1.9; color:var(--alabaster-soft); }
+  @media (max-width:760px){ .location-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------- Reservation ---------- */
+  .reservation-band{
+    background:linear-gradient(90deg, var(--red), var(--red-deep));
+    color:#fff; text-align:center; padding:56px 32px; max-width:none;
+  }
+  .reservation-band p{ font-size:clamp(16px, 2vw, 20px); font-weight:700; letter-spacing:.2px; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--cherry-deep); color:var(--alabaster); padding:56px 32px 32px; text-align:center; max-width:none; }
+  footer .logo-mark{ border-color:var(--red); }
+  footer .logo-text .en{ color:#fff; }
+  footer .divider{ width:44px; height:1px; background:var(--red); margin:24px auto; }
+  footer p{ font-size:13px; color:var(--alabaster-soft); margin-top:12px; }
+  footer .ig-pill{ margin-top:6px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+  @media (max-width:640px){ .nav-links{ display:none; } }
+</style>
+</head>
+<body>
+
+<div id="seam"><div class="thread" id="thread"></div></div>
+
+<!-- ================= NAV ================= -->
+<header>
+  <nav>
+    <div class="logo">
+      <img class="logo-mark" src="assets/logo.jpg" alt="لوگوی لنا">
+      <div class="logo-text">
+        <span class="en brand-en">Lena Skin Care Salon</span>
+        <span class="fa">سالن تخصصی زیبایی و مراقبت پوست</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">درباره ما</a></li>
+      <li><a href="#services">خدمات و قیمت‌ها</a></li>
+      <li><a href="#cards">کارت‌های تخفیف</a></li>
+      <li><a href="#location">موقعیت مکانی</a></li>
+      <li>
+        <a class="ig-pill" href="https://instagram.com/lena_skinterapist" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .24 2.7.5.7.28 1.3.65 1.9 1.25.6.6.97 1.2 1.25 1.9.26.7.44 1.5.5 2.7.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.24 2-.5 2.7-.28.7-.65 1.3-1.25 1.9-.6.6-1.2.97-1.9 1.25-.7.26-1.5.44-2.7.5-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.24-2.7-.5-.7-.28-1.3-.65-1.9-1.25-.6-.6-.97-1.2-1.25-1.9-.26-.7-.44-1.5-.5-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.24-2 .5-2.7.28-.7.65-1.3 1.25-1.9.6-.6 1.2-.97 1.9-1.25.7-.26 1.5-.44 2.7-.5C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-1 .05-1.55.2-1.9.34-.48.19-.82.4-1.18.76-.36.36-.57.7-.76 1.18-.14.35-.29.9-.34 1.9C3 9.48 3 9.85 3 13c0 3.15 0 3.52.06 4.76.05 1 .2 1.55.34 1.9.19.48.4.82.76 1.18.36.36.7.57 1.18.76.35.14.9.29 1.9.34 1.24.06 1.61.07 4.76.07s3.52 0 4.76-.07c1-.05 1.55-.2 1.9-.34.48-.19.82-.4 1.18-.76.36-.36.57-.7.76-1.18.14-.35.29-.9.34-1.9.06-1.24.07-1.61.07-4.76s0-3.52-.07-4.76c-.05-1-.2-1.55-.34-1.9-.19-.48-.4-.82-.76-1.18-.36-.36-.7-.57-1.18-.76-.35-.14-.9-.29-1.9-.34C15.52 4 15.15 4 12 4zm0 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 1.8a3.7 3.7 0 1 0 3.7 3.7 3.7 3.7 0 0 0-3.7-3.7zM17.9 6.1a1.3 1.3 0 1 1-1.3 1.3 1.3 1.3 0 0 1 1.3-1.3z"/></svg>
+          lena_skinterapist
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= HERO (no logo image, pure typographic luxury) ================= -->
+<section class="hero" style="padding-top:80px;">
+  <div class="monogram">L</div>
+  <div class="hero-inner">
+    <div class="eyebrow"><i></i>TEHRAN · تهران<i></i></div>
+    <h1 class="brand-en">Lena Skin Care Salon</h1>
+    <div class="rule"></div>
+    <h2>سالن زیبایی و مراقبت پوست لنا</h2>
+    <p class="tagline">
+      تمام لاین ها با لوکس‌ترین برند ها و بهترین متریال و تخصصی‌ترین دستگاه ها انجام می‌شود همراه با هدیه و کارت تخفیف برای زیبا جویان عزیز
+    </p>
+    <div><span class="city-pill">📍 غرب تهران، ستارخان</span></div>
+    <br>
+    <a href="#services" class="cta-btn">مشاهده خدمات و قیمت‌ها</a>
+  </div>
+</section>
+
+<!-- ================= STATEMENT (portrait reintroduced quietly here) ================= -->
+<div class="statement-band" id="about">
+  <div class="statement-inner reveal">
+    <div class="statement-portrait">
+      <img src="assets/logo.jpg" alt="لنا اسکین کر">
+    </div>
+    <div class="statement-text">
+      <div class="rule"></div>
+      <p>
+        تمام لاین ها با لوکس‌ترین برند ها و بهترین متریال و تخصصی‌ترین دستگاه ها انجام می‌شود<br>
+        همراه با هدیه و کارت تخفیف برای زیبا جویان عزیز
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="section-head reveal">
+    <div class="eyebrow"><i></i>خدمات سالن</div>
+    <h3>لیست خدمات و قیمت‌ها</h3>
+    <div class="note">تمامی قیمت ها بروز میباشند</div>
+  </div>
+
+  <div class="index-list reveal">
+    <div class="index-row">
+      <span class="index-num">۰۱</span>
+      <span class="index-name">فشیال تخصصی صورت</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۵۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۲</span>
+      <span class="index-name">فشیال VIP صورت</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۲/۲۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۳</span>
+      <span class="index-name">فشیال تخصصی دور چشم</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۵۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۴</span>
+      <span class="index-name">لیفت صورت</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۵۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۵</span>
+      <span class="index-name">پلاژن تراپی، جوانساز و روشن کننده</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۵۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۶</span>
+      <span class="index-name">کربن تراپی و کنترل چربی پوست</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۵۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۷</span>
+      <span class="index-name">مزونیدلینگ صورت</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۲/۰۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۸</span>
+      <span class="index-name">مزونیدلینگ چشم</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۵۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۰۹</span>
+      <span class="index-name">نور درمانی و کلسیوم تراپی</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۹۵۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۱۰</span>
+      <span class="index-name">آبرسانی و جوانسازی صورت</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۰۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۱۱</span>
+      <span class="index-name">تخلیه تخصصی کمدون های سر سیاه و سر سفید</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۰۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+    <div class="index-row">
+      <span class="index-num">۱۲</span>
+      <span class="index-name">درما پیلینگ</span>
+      <span class="index-leader"></span>
+      <span class="index-price">۱/۰۰۰/۰۰۰ <span class="toman">تومان</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOYALTY & DISCOUNT CARDS ================= -->
+<section id="cards">
+  <div class="section-head reveal">
+    <div class="eyebrow"><i></i>باشگاه مشتریان</div>
+    <h3>کارت‌های تخفیف و وفاداری</h3>
+  </div>
+  <div class="cards-wrap reveal">
+    <div class="card-frame">
+      <img src="assets/card-front.jpg" alt="کارت باشگاه مشتریان لنا - روی کارت">
+      <div class="card-label">کارت باشگاه مشتریان</div>
+    </div>
+    <div class="card-frame">
+      <img src="assets/card-back.jpg" alt="کارت باشگاه مشتریان لنا - پشت کارت">
+      <div class="card-label">تخفیف معرفی دوستان</div>
+    </div>
+    <div class="card-frame">
+      <img src="assets/discount-card.jpg" alt="کارت تخفیف لنا">
+      <div class="card-label">کارت تخفیف</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section id="location" style="padding-top:0;">
+  <div class="location-wrap reveal">
+    <div class="location-side dark">
+      <div class="city">تهران</div>
+      <p>سالن زیبایی و مراقبت پوست لنا<br>واقع در غرب تهران ستارخان</p>
+    </div>
+    <div class="location-side">
+      <p style="font-size:14px; letter-spacing:1px; color:var(--red); font-weight:700; margin-bottom:10px;">اینستاگرام</p>
+      <a class="ig-pill" href="https://instagram.com/lena_skinterapist" target="_blank" rel="noopener" style="width:fit-content;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .24 2.7.5.7.28 1.3.65 1.9 1.25.6.6.97 1.2 1.25 1.9.26.7.44 1.5.5 2.7.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.24 2-.5 2.7-.28.7-.65 1.3-1.25 1.9-.6.6-1.2.97-1.9 1.25-.7.26-1.5.44-2.7.5-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.24-2.7-.5-.7-.28-1.3-.65-1.9-1.25-.6-.6-.97-1.2-1.25-1.9-.26-.7-.44-1.5-.5-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.24-2 .5-2.7.28-.7.65-1.3 1.25-1.9.6-.6 1.2-.97 1.9-1.25.7-.26 1.5-.44 2.7-.5C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-1 .05-1.55.2-1.9.34-.48.19-.82.4-1.18.76-.36.36-.57.7-.76 1.18-.14.35-.29.9-.34 1.9C3 9.48 3 9.85 3 13c0 3.15 0 3.52.06 4.76.05 1 .2 1.55.34 1.9.19.48.4.82.76 1.18.36.36.7.57 1.18.76.35.14.9.29 1.9.34 1.24.06 1.61.07 4.76.07s3.52 0 4.76-.07c1-.05 1.55-.2 1.9-.34.48-.19.82-.4 1.18-.76.36-.36.57-.7.76-1.18.14-.35.29-.9.34-1.9.06-1.24.07-1.61.07-4.76s0-3.52-.07-4.76c-.05-1-.2-1.55-.34-1.9-.19-.48-.4-.82-.76-1.18-.36-.36-.7-.57-1.18-.76-.35-.14-.9-.29-1.9-.34C15.52 4 15.15 4 12 4zm0 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 1.8a3.7 3.7 0 1 0 3.7 3.7 3.7 3.7 0 0 0-3.7-3.7zM17.9 6.1a1.3 1.3 0 1 1-1.3 1.3 1.3 1.3 0 0 1 1.3-1.3z"/></svg>
+        lena_skinterapist
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVATION ================= -->
+<div class="reservation-band">
+  <p>جهت هماهنگی و رزرو تایم با شماره ی ۰۹۲۳۲۰۷۷۲۷۵ تماس بگیرین</p>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="logo" style="justify-content:center;">
+    <img class="logo-mark" src="assets/logo.jpg" alt="لوگوی لنا">
+    <div class="logo-text" style="align-items:center;">
+      <span class="en brand-en">Lena Skin Care Salon</span>
+      <span class="fa">سالن تخصصی زیبایی و مراقبت پوست</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <a class="ig-pill" href="https://instagram.com/lena_skinterapist" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .24 2.7.5.7.28 1.3.65 1.9 1.25.6.6.97 1.2 1.25 1.9.26.7.44 1.5.5 2.7.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.24 2-.5 2.7-.28.7-.65 1.3-1.25 1.9-.6.6-1.2.97-1.9 1.25-.7.26-1.5.44-2.7.5-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.24-2.7-.5-.7-.28-1.3-.65-1.9-1.25-.6-.6-.97-1.2-1.25-1.9-.26-.7-.44-1.5-.5-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.24-2 .5-2.7.28-.7.65-1.3 1.25-1.9.6-.6 1.2-.97 1.9-1.25.7-.26 1.5-.44 2.7-.5C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-1 .05-1.55.2-1.9.34-.48.19-.82.4-1.18.76-.36.36-.57.7-.76 1.18-.14.35-.29.9-.34 1.9C3 9.48 3 9.85 3 13c0 3.15 0 3.52.06 4.76.05 1 .2 1.55.34 1.9.19.48.4.82.76 1.18.36.36.7.57 1.18.76.35.14.9.29 1.9.34 1.24.06 1.61.07 4.76.07s3.52 0 4.76-.07c1-.05 1.55-.2 1.9-.34.48-.19.82-.4 1.18-.76.36-.36.57-.7.76-1.18.14-.35.29-.9.34-1.9.06-1.24.07-1.61.07-4.76s0-3.52-.07-4.76c-.05-1-.2-1.55-.34-1.9-.19-.48-.4-.82-.76-1.18-.36-.36-.7-.57-1.18-.76-.35-.14-.9-.29-1.9-.34C15.52 4 15.15 4 12 4zm0 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 1.8a3.7 3.7 0 1 0 3.7 3.7 3.7 3.7 0 0 0-3.7-3.7zM17.9 6.1a1.3 1.3 0 1 1-1.3 1.3 1.3 1.3 0 0 1 1.3-1.3z"/></svg>
+    lena_skinterapist
+  </a>
+  <p>تهران</p>
+</footer>
+
+<script>
+(function(){
+  var thread = document.getElementById('thread');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop || document.body.scrollTop) / max : 0;
+    if(thread){ thread.style.top = (pct * 100) + '%'; }
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  var items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || reduce){
+    items.forEach(function(el){ el.classList.add('in-view'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12 });
+  items.forEach(function(el){ obs.observe(el); });
+})();
+</script>
+
+</body>
+</html>
